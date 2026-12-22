@@ -1,0 +1,215 @@
+/* Axiom Study Circle — Shared Design Utilities & Print Styles */
+
+:root {
+  --axiom-canvas: #f8fafc;
+  --axiom-navy: #0f172a;
+  --axiom-navy-light: #1e293b;
+  --axiom-royal: #1d4ed8;
+  --axiom-amber: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--axiom-canvas);
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Subtle architectural grid for navy hero & dark callout bands */
+.axiom-grid-bg {
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Soft radial glow layered over grid */
+.axiom-hero-glow {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(29, 78, 216, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 88% 20%, rgba(217, 119, 6, 0.14), transparent 65%);
+}
+
+/* Subtle dot pattern for light highlight cards */
+.axiom-dot-bg {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Offset anchor scrolling for sticky navbar */
+section[id],
+article[id],
+div[id] {
+  scroll-margin-top: 92px;
+}
+
+/* Accessible sticky navbar scrolled elevation */
+.site-header {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
+  border-color: rgba(203, 213, 225, 0.9);
+}
+
+/* Accordion smooth grid transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s ease;
+}
+
+.accordion-item[data-open="true"] .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+}
+
+.accordion-icon {
+  transition: transform 0.24s ease;
+}
+
+.accordion-item[data-open="true"] .accordion-icon {
+  transform: rotate(180deg);
+}
+
+/* Mobile drawer visibility */
+#mobile-menu.hidden {
+  display: none;
+}
+
+/* Crisp formula typography helpers */
+.formula-card {
+  font-feature-settings: "tnum" 1;
+}
+
+.math-expr {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  display: inline-block;
+  line-height: 1.5;
+}
+
+.math-block {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #1d4ed8;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+/* Floating WhatsApp button */
+.whatsapp-fab {
+  box-shadow: 0 12px 28px -6px rgba(22, 163, 74, 0.45), 0 4px 10px -2px rgba(15, 23, 42, 0.2);
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+}
+
+/* Subtle form input focus */
+.axiom-input:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+/* Focus-visible outline for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Print optimization (especially for Class 10 Maths Formula Sheet) */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+
+  .no-print,
+  header.site-header,
+  footer.site-footer,
+  .whatsapp-fab,
+  #mobile-menu,
+  #formula-toolbar,
+  #chapter-pills {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .axiom-grid-bg {
+    background: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 14px 18px !important;
+  }
+
+  .formula-chapter {
+    display: block !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .math-block,
+  .math-expr {
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
